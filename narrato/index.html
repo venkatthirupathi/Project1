@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narrato — AI Podcast Studio · Powered by Murf Falcon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════ API KEY MODAL ═══════════════════════════ -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal">
+    <div class="modal__logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="10" fill="#7C3AED"/>
+        <path d="M9 18L15 12L21 18L27 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 24L15 18L21 24L27 18" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+      </svg>
+      <span>Narrato</span>
+    </div>
+    <h2>Connect Murf Falcon</h2>
+    <p>Enter your Murf API key to start generating studio-quality podcasts powered by the world's fastest TTS engine.</p>
+    <div class="modal__input-group">
+      <label>Murf API Key</label>
+      <div class="input-wrap">
+        <input type="password" id="apiKeyInput" placeholder="ap2_xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" />
+        <button class="input-eye" id="toggleApiVis" title="Show/hide key">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--primary" id="saveApiKey">Connect &amp; Load Voices →</button>
+    </div>
+    <p class="modal__note">Your key is stored only in your browser's localStorage. Never sent anywhere except Murf's API.</p>
+    <a class="modal__link" href="https://murf.ai/api" target="_blank">Get a Murf API key →</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ APP SHELL ═══════════════════════════ -->
+<div class="app" id="app">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <div class="topbar__logo">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#7C3AED"/>
+          <path d="M9 18L15 12L21 18L27 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 24L15 18L21 24L27 18" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+        </svg>
+        <span class="topbar__brand">Narrato</span>
+        <span class="topbar__powered">powered by <strong>Murf Falcon</strong></span>
+      </div>
+    </div>
+    <div class="topbar__center">
+      <div class="template-picker">
+        <span class="template-label">Template:</span>
+        <div class="template-btns">
+          <button class="tmpl-btn active" data-tmpl="interview">🎙️ Interview</button>
+          <button class="tmpl-btn" data-tmpl="story">📖 Story</button>
+          <button class="tmpl-btn" data-tmpl="news">📰 News Brief</button>
+          <button class="tmpl-btn" data-tmpl="tutorial">🎓 Tutorial</button>
+          <button class="tmpl-btn" data-tmpl="blank">✦ Blank</button>
+        </div>
+      </div>
+    </div>
+    <div class="topbar__right">
+      <div class="api-status" id="apiStatus">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Not connected</span>
+      </div>
+      <button class="btn btn--ghost btn--sm" id="changeApiKey">Change Key</button>
+      <button class="btn btn--primary btn--generate" id="generateBtn" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Generate Podcast
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN BODY: 3 columns -->
+  <div class="app-body">
+
+    <!-- ── LEFT: Voice Library ── -->
+    <aside class="voice-panel" id="voicePanel">
+      <div class="panel-header">
+        <h3>Voice Cast</h3>
+        <span class="voice-count" id="voiceCount">0 voices</span>
+      </div>
+      <div class="voice-filters">
+        <input type="search" class="voice-search" id="voiceSearch" placeholder="Search voices…" />
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="male">Male</button>
+          <button class="chip" data-filter="female">Female</button>
+          <button class="chip" data-filter="en-US">US</button>
+          <button class="chip" data-filter="en-GB">UK</button>
+        </div>
+      </div>
+      <div class="voice-list" id="voiceList">
+        <div class="voice-loading" id="voiceLoading">
+          <div class="spinner"></div>
+          <span>Loading voices…</span>
+        </div>
+        <div class="voice-empty" id="voiceEmpty" style="display:none">
+          <span>Connect your API key to load voices</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── CENTER: Script Editor ── -->
+    <main class="editor-panel">
+      <div class="editor-header">
+        <div class="editor-title-row">
+          <input class="podcast-title" id="podcastTitle" value="My AI Podcast" maxlength="80" />
+          <div class="editor-stats">
+            <span id="segCount">0 segments</span>
+            <span class="dot-sep">·</span>
+            <span id="charCount">0 chars</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="segments-list" id="segmentsList">
+        <!-- Segments rendered by JS -->
+      </div>
+
+      <button class="add-segment-btn" id="addSegmentBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Segment
+      </button>
+    </main>
+
+    <!-- ── RIGHT: Output ── -->
+    <aside class="output-panel">
+      <div class="panel-header">
+        <h3>Output</h3>
+        <div class="output-actions" id="outputActions" style="opacity:0;pointer-events:none">
+          <button class="icon-btn" id="downloadAllBtn" title="Download all segments">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download All
+          </button>
+        </div>
+      </div>
+
+      <!-- Speed Benchmark Badge -->
+      <div class="benchmark" id="benchmark" style="display:none">
+        <div class="benchmark__row">
+          <div class="benchmark__stat">
+            <span class="benchmark__val" id="bTotalTime">—</span>
+            <span class="benchmark__lbl">total time</span>
+          </div>
+          <div class="benchmark__stat">
+            <span class="benchmark__val" id="bCharsPerSec">—</span>
+            <span class="benchmark__lbl">chars/sec</span>
+          </div>
+          <div class="benchmark__stat">
+            <span class="benchmark__val" id="bSegments">—</span>
+            <span class="benchmark__lbl">segments</span>
+          </div>
+        </div>
+        <div class="benchmark__label">⚡ Murf Falcon speed benchmark</div>
+      </div>
+
+      <!-- Global player -->
+      <div class="global-player" id="globalPlayer" style="display:none">
+        <canvas class="waveform-canvas" id="waveformCanvas" width="280" height="72"></canvas>
+        <div class="player-controls">
+          <button class="player-btn player-btn--prev" id="prevBtn" title="Previous">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="4" x2="5" y2="20"/></svg>
+          </button>
+          <button class="player-btn player-btn--play" id="playPauseBtn" title="Play/Pause">
+            <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg class="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none"><line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/></svg>
+          </button>
+          <button class="player-btn player-btn--next" id="nextBtn" title="Next">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="4" x2="19" y2="20"/></svg>
+          </button>
+        </div>
+        <div class="player-progress">
+          <span class="player-time" id="playerCurrentTime">0:00</span>
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="player-time" id="playerDuration">0:00</span>
+        </div>
+        <div class="player-track-name" id="playerTrackName">—</div>
+      </div>
+
+      <!-- Output segments list -->
+      <div class="output-list" id="outputList">
+        <div class="output-empty" id="outputEmpty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".3"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <p>Your generated audio segments will appear here.</p>
+          <p class="hint">Write your script → pick voices → hit <strong>Generate Podcast</strong></p>
+        </div>
+      </div>
+
+      <!-- Generation progress overlay -->
+      <div class="gen-progress" id="genProgress" style="display:none">
+        <div class="gen-progress__inner">
+          <div class="gen-spinner"></div>
+          <div class="gen-status">
+            <span class="gen-status__label" id="genLabel">Preparing…</span>
+            <span class="gen-status__seg" id="genSegLabel"></span>
+          </div>
+          <div class="gen-bar-wrap">
+            <div class="gen-bar" id="genBar"></div>
+          </div>
+          <div class="gen-live-time">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="genLiveTime">0ms</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- Hidden audio element -->
+<audio id="audioEl" crossorigin="anonymous"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>

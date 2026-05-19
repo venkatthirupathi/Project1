@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Murf Falcon Challenge — Build Fast. Sound Loud.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#7C3AED"/>
+          <path d="M7 14L12 9L17 14L22 9" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 19L12 14L17 19L22 14" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+        </svg>
+        <span class="nav__brand">Murf <span class="nav__brand--accent">Falcon</span></span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#discover">Discover</a></li>
+        <li><a href="#scoring">How to Win</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">Help</a></li>
+      </ul>
+      <div class="nav__cta">
+        <a href="#register" class="btn btn--ghost btn--sm">Sign In</a>
+        <a href="#register" class="btn btn--primary btn--sm">Join Challenge</a>
+      </div>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobileMenu">
+      <a href="#discover">Discover</a>
+      <a href="#scoring">How to Win</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Help</a>
+      <a href="#register" class="btn btn--primary">Join Challenge</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__orb hero__orb--3"></div>
+      <div class="hero__grid"></div>
+    </div>
+    <div class="hero__content container">
+      <div class="hero__badge">
+        <span class="badge__dot"></span>
+        Powered by Murf Falcon · The World's Fastest TTS API
+      </div>
+      <h1 class="hero__title">
+        Build Fast.<br />
+        <span class="gradient-text">Sound Loud.</span><br />
+        Win Big.
+      </h1>
+      <p class="hero__subtitle">
+        A 30-day coding challenge where your project's fate is split between a panel of expert judges and the raw energy of the community. The formula? It's not what you think.
+      </p>
+      <div class="hero__timer" id="countdown">
+        <div class="timer__block">
+          <span class="timer__num" id="days">30</span>
+          <span class="timer__label">Days</span>
+        </div>
+        <div class="timer__sep">:</div>
+        <div class="timer__block">
+          <span class="timer__num" id="hours">00</span>
+          <span class="timer__label">Hours</span>
+        </div>
+        <div class="timer__sep">:</div>
+        <div class="timer__block">
+          <span class="timer__num" id="minutes">00</span>
+          <span class="timer__label">Minutes</span>
+        </div>
+        <div class="timer__sep">:</div>
+        <div class="timer__block">
+          <span class="timer__num" id="seconds">00</span>
+          <span class="timer__label">Seconds</span>
+        </div>
+      </div>
+      <div class="hero__actions">
+        <a href="#register" class="btn btn--primary btn--lg">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.09 7.26L17.71 7.64L13.71 11.1L15.07 16.56L10 13.5L4.93 16.56L6.29 11.1L2.29 7.64L7.91 7.26L10 2Z" fill="currentColor"/></svg>
+          Register Now — It's Free
+        </a>
+        <a href="#discover" class="btn btn--ghost btn--lg">Learn More</a>
+      </div>
+      <p class="hero__note">🏆 &nbsp;3 Winners &nbsp;·&nbsp; 📅 &nbsp;30 Days &nbsp;·&nbsp; 🎙️ &nbsp;Powered by Murf Falcon</p>
+    </div>
+    <div class="hero__scroll">
+      <span>Scroll to explore</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.5" fill="currentColor"><animate attributeName="cy" values="8;15;8" dur="1.8s" repeatCount="indefinite"/></circle></svg>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="container stats-strip__inner">
+      <div class="stat">
+        <span class="stat__num">30</span>
+        <span class="stat__label">Days</span>
+      </div>
+      <div class="stat__divider"></div>
+      <div class="stat">
+        <span class="stat__num">3</span>
+        <span class="stat__label">Winners</span>
+      </div>
+      <div class="stat__divider"></div>
+      <div class="stat">
+        <span class="stat__num">2×</span>
+        <span class="stat__label">Scoring Paths</span>
+      </div>
+      <div class="stat__divider"></div>
+      <div class="stat">
+        <span class="stat__num">∞</span>
+        <span class="stat__label">Possibilities</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCOVER -->
+  <section class="section" id="discover">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Discover</span>
+        <h2 class="section__title">What is the <span class="gradient-text">Murf Falcon Challenge?</span></h2>
+        <p class="section__subtitle">Build any project powered by Murf Falcon's ultra-fast TTS API. From voice assistants to audio stories — if it speaks, it qualifies.</p>
+      </div>
+      <div class="cards-grid cards-grid--3">
+        <div class="card card--glow">
+          <div class="card__icon">🚀</div>
+          <h3 class="card__title">Build with Falcon</h3>
+          <p class="card__desc">Integrate Murf Falcon — the industry's fastest text-to-speech API — into any app, tool, or experience. Web, mobile, game, CLI — your call.</p>
+        </div>
+        <div class="card card--glow card--accent">
+          <div class="card__icon">📣</div>
+          <h3 class="card__title">Rally the Community</h3>
+          <p class="card__desc">Post your project link in the dedicated Discord channel. The more reactions you earn from the community, the higher your audience score climbs.</p>
+        </div>
+        <div class="card card--glow">
+          <div class="card__icon">🏆</div>
+          <h3 class="card__title">Impress the Judges</h3>
+          <p class="card__desc">A panel of expert judges scores your project on creativity, technical depth, and real-world impact. Their verdict shapes half the equation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS TIMELINE -->
+  <section class="section section--dark" id="timeline">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Timeline</span>
+        <h2 class="section__title">Your 30-Day <span class="gradient-text">Roadmap</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline__item">
+          <div class="timeline__marker">
+            <span class="timeline__step">01</span>
+          </div>
+          <div class="timeline__content">
+            <span class="timeline__range">Day 1–3</span>
+            <h3 class="timeline__title">Register &amp; Get API Access</h3>
+            <p class="timeline__desc">Sign up for the challenge and receive your Murf Falcon API credentials. Join the official Discord server and introduce yourself.</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__marker">
+            <span class="timeline__step">02</span>
+          </div>
+          <div class="timeline__content">
+            <span class="timeline__range">Day 4–24</span>
+            <h3 class="timeline__title">Build Your Project</h3>
+            <p class="timeline__desc">Use Murf Falcon's API to create something amazing. Attend optional office hours with the Murf team and share WIP updates in Discord.</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__marker">
+            <span class="timeline__step">03</span>
+          </div>
+          <div class="timeline__content">
+            <span class="timeline__range">Day 25–27</span>
+            <h3 class="timeline__title">Submit &amp; Share</h3>
+            <p class="timeline__desc">Post your project link in the #submissions channel on Discord. Include a short demo video or audio sample. Ask your network to react!</p>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__marker">
+            <span class="timeline__step">04</span>
+          </div>
+          <div class="timeline__content">
+            <span class="timeline__range">Day 28–30</span>
+            <h3 class="timeline__title">Voting &amp; Judging</h3>
+            <p class="timeline__desc">Community reactions are tallied. Judges deliberate. The combined score formula runs — and the top 3 are revealed on Day 30.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORING -->
+  <section class="section" id="scoring">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">How to Win</span>
+        <h2 class="section__title">The Score Formula <span class="gradient-text">Isn't Simple</span></h2>
+        <p class="section__subtitle">Top 3 spots are decided by combining your judge score and your community support. But the math has a twist — no single path dominates.</p>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-card__left">
+          <div class="formula">
+            <div class="formula__part formula__part--judge">
+              <div class="formula__label">Judge Score</div>
+              <div class="formula__value">J</div>
+              <div class="formula__sub">Out of 100 · Expert panel</div>
+            </div>
+            <div class="formula__op">+</div>
+            <div class="formula__part formula__part--community">
+              <div class="formula__label">Community Score</div>
+              <div class="formula__value">C</div>
+              <div class="formula__sub">Discord reactions · Normalized</div>
+            </div>
+            <div class="formula__op">=</div>
+            <div class="formula__part formula__part--final">
+              <div class="formula__label">Final Score</div>
+              <div class="formula__value">F</div>
+              <div class="formula__sub">Determines your rank</div>
+            </div>
+          </div>
+          <div class="formula__equation">
+            <code>F = (J × 0.6) + (C<sub>norm</sub> × 0.4 × 100)</code>
+          </div>
+        </div>
+        <div class="formula-card__right">
+          <h3>What does this mean?</h3>
+          <ul class="formula__breakdown">
+            <li>
+              <span class="breakdown__icon breakdown__icon--purple">⚖️</span>
+              <div>
+                <strong>Judges carry 60%</strong>
+                <p>Technical merit, creativity, and real-world usefulness — evaluated by the expert panel.</p>
+              </div>
+            </li>
+            <li>
+              <span class="breakdown__icon breakdown__icon--blue">📊</span>
+              <div>
+                <strong>Community carries 40%</strong>
+                <p>Your Discord reactions are normalized so a project with 200 reactions doesn't crush one with 50. It's a ratio game.</p>
+              </div>
+            </li>
+            <li>
+              <span class="breakdown__icon breakdown__icon--green">🎯</span>
+              <div>
+                <strong>Neither alone wins</strong>
+                <p>A viral post with a weak project won't make it. An amazing project nobody sees won't either. Balance is the strategy.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cards-grid cards-grid--3" style="margin-top:3rem;">
+        <div class="card card--border">
+          <div class="card__chip">Judge Criteria</div>
+          <ul class="criteria-list">
+            <li>🎨 Creativity &amp; originality</li>
+            <li>🔧 Technical implementation</li>
+            <li>🌍 Real-world usefulness</li>
+            <li>🔊 Quality of Falcon integration</li>
+            <li>🚀 Wow factor</li>
+          </ul>
+        </div>
+        <div class="card card--border">
+          <div class="card__chip card__chip--blue">Community Criteria</div>
+          <ul class="criteria-list">
+            <li>❤️ Emoji reactions on Discord</li>
+            <li>👥 Unique reactors (not just volume)</li>
+            <li>🔁 Reposts &amp; shares in channel</li>
+            <li>💬 Comments &amp; thread replies</li>
+            <li>⭐ Pinned by moderators (bonus)</li>
+          </ul>
+        </div>
+        <div class="card card--border">
+          <div class="card__chip card__chip--green">Eligibility Rules</div>
+          <ul class="criteria-list">
+            <li>✅ Must use Murf Falcon API</li>
+            <li>✅ Original project (no prior work)</li>
+            <li>✅ Public repo or demo link</li>
+            <li>✅ One submission per person</li>
+            <li>✅ Submitted before deadline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIZES -->
+  <section class="section section--dark" id="prizes">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Prizes</span>
+        <h2 class="section__title">Three Winners. <span class="gradient-text">Real Rewards.</span></h2>
+      </div>
+      <div class="prizes">
+        <div class="prize prize--silver">
+          <div class="prize__rank">2nd Place</div>
+          <div class="prize__medal">🥈</div>
+          <h3 class="prize__title">Runner-Up</h3>
+          <div class="prize__reward">6 Months Murf Pro</div>
+          <ul class="prize__perks">
+            <li>Full Murf Pro access</li>
+            <li>Featured in Murf newsletter</li>
+            <li>Community spotlight</li>
+          </ul>
+        </div>
+        <div class="prize prize--gold">
+          <div class="prize__crown">👑</div>
+          <div class="prize__rank">1st Place</div>
+          <div class="prize__medal">🥇</div>
+          <h3 class="prize__title">Grand Champion</h3>
+          <div class="prize__reward">1 Year Murf Enterprise</div>
+          <ul class="prize__perks">
+            <li>Enterprise API access for a year</li>
+            <li>Featured case study on murf.ai</li>
+            <li>1-on-1 with Murf's founding team</li>
+            <li>Verified badge on Discord</li>
+          </ul>
+        </div>
+        <div class="prize prize--bronze">
+          <div class="prize__rank">3rd Place</div>
+          <div class="prize__medal">🥉</div>
+          <h3 class="prize__title">Third Place</h3>
+          <div class="prize__reward">3 Months Murf Pro</div>
+          <ul class="prize__perks">
+            <li>Murf Pro access</li>
+            <li>Discord role: Falcon Builder</li>
+            <li>Swag pack</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCORD CTA -->
+  <section class="section discord-cta">
+    <div class="container">
+      <div class="discord-cta__inner">
+        <div class="discord-cta__text">
+          <span class="section__tag">Community</span>
+          <h2>The Battle Happens on <span class="gradient-text">Discord</span></h2>
+          <p>Post your submission, rally your supporters, and watch the leaderboard move in real-time. The #submissions channel is where legends are made.</p>
+          <div class="discord-cta__actions">
+            <a href="#" class="btn btn--discord btn--lg">
+              <svg width="22" height="22" viewBox="0 0 71 55" fill="none"><path d="M60.1 4.9A58.5 58.5 0 0 0 45.5.4a.2.2 0 0 0-.2.1 40.7 40.7 0 0 0-1.8 3.7 54 54 0 0 0-16.2 0 37.5 37.5 0 0 0-1.8-3.7.2.2 0 0 0-.2-.1A58.4 58.4 0 0 0 10.9 4.9a.2.2 0 0 0-.1.1C1.6 18.5-.9 31.7.3 44.7a.2.2 0 0 0 .1.2 58.8 58.8 0 0 0 17.7 9 .2.2 0 0 0 .2-.1 42 42 0 0 0 3.6-5.9.2.2 0 0 0-.1-.3 38.7 38.7 0 0 1-5.5-2.6.2.2 0 0 1 0-.4l1.1-.9a.2.2 0 0 1 .2 0c11.5 5.3 24 5.3 35.4 0a.2.2 0 0 1 .2 0l1.1.9a.2.2 0 0 1 0 .4 36 36 0 0 1-5.5 2.6.2.2 0 0 0-.1.3 47 47 0 0 0 3.6 5.9.2.2 0 0 0 .2.1 58.7 58.7 0 0 0 17.7-9 .2.2 0 0 0 .1-.2c1.5-15.2-2.5-28.4-10.5-40.1a.2.2 0 0 0-.1 0zM23.7 37c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2 6.5 3.2 6.4 7.2c0 4-2.8 7.2-6.4 7.2zm23.6 0c-3.5 0-6.4-3.2-6.4-7.2s2.8-7.2 6.4-7.2 6.5 3.2 6.4 7.2c0 4-2.8 7.2-6.4 7.2z" fill="white"/></svg>
+              Join the Discord Server
+            </a>
+            <a href="#register" class="btn btn--ghost btn--lg">Register First →</a>
+          </div>
+        </div>
+        <div class="discord-cta__visual">
+          <div class="discord-card">
+            <div class="discord-card__header">
+              <span class="discord-card__channel"># submissions</span>
+              <span class="discord-card__live">● LIVE</span>
+            </div>
+            <div class="discord-card__messages">
+              <div class="discord-msg">
+                <div class="discord-msg__avatar" style="background:#7C3AED">A</div>
+                <div class="discord-msg__body">
+                  <span class="discord-msg__name">alex_builds</span>
+                  <p>Just submitted my AI bedtime story generator using Falcon! 🚀 <a href="#">github.com/alex/falcon-stories</a></p>
+                  <div class="discord-msg__reactions">
+                    <span>🔥 42</span><span>❤️ 38</span><span>🎙️ 29</span>
+                  </div>
+                </div>
+              </div>
+              <div class="discord-msg">
+                <div class="discord-msg__avatar" style="background:#2563EB">S</div>
+                <div class="discord-msg__body">
+                  <span class="discord-msg__name">sara_dev</span>
+                  <p>Voice-powered flashcard app is live! Falcon reads every card aloud 📚 <a href="#">sara.dev/vocalcards</a></p>
+                  <div class="discord-msg__reactions">
+                    <span>⭐ 31</span><span>🔊 27</span><span>👏 24</span>
+                  </div>
+                </div>
+              </div>
+              <div class="discord-msg discord-msg--typing">
+                <div class="discord-msg__avatar" style="background:#059669">M</div>
+                <div class="discord-msg__body">
+                  <span class="discord-msg__name">marcus_io</span>
+                  <p class="typing-dots"><span></span><span></span><span></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Pricing</span>
+        <h2 class="section__title">Challenge Access is <span class="gradient-text">Free</span></h2>
+        <p class="section__subtitle">You'll get free Murf Falcon API credits to build your project. If you fall in love with Falcon, here's what's available after the challenge.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-card__tier">Starter</div>
+          <div class="pricing-card__price"><span>$0</span> <span class="pricing-card__per">/mo</span></div>
+          <p class="pricing-card__desc">Perfect for experimenting and building your challenge project.</p>
+          <ul class="pricing-card__features">
+            <li>✓ 10,000 characters/month</li>
+            <li>✓ Falcon API access</li>
+            <li>✓ 3 voice styles</li>
+            <li>✓ Community support</li>
+            <li class="muted">✗ Commercial use</li>
+            <li class="muted">✗ Priority inference</li>
+          </ul>
+          <a href="#register" class="btn btn--outline btn--full">Start Free</a>
+        </div>
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-card__badge">Most Popular</div>
+          <div class="pricing-card__tier">Pro</div>
+          <div class="pricing-card__price"><span>$29</span> <span class="pricing-card__per">/mo</span></div>
+          <p class="pricing-card__desc">For developers who want Falcon at full speed with no limits.</p>
+          <ul class="pricing-card__features">
+            <li>✓ 500,000 characters/month</li>
+            <li>✓ Priority Falcon inference</li>
+            <li>✓ All 120+ voice styles</li>
+            <li>✓ Commercial use</li>
+            <li>✓ Emotion &amp; tone controls</li>
+            <li>✓ Email support</li>
+          </ul>
+          <a href="#register" class="btn btn--primary btn--full">Get Pro</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-card__tier">Enterprise</div>
+          <div class="pricing-card__price"><span>Custom</span></div>
+          <p class="pricing-card__desc">High-volume production workloads with SLA guarantees.</p>
+          <ul class="pricing-card__features">
+            <li>✓ Unlimited characters</li>
+            <li>✓ Dedicated inference cluster</li>
+            <li>✓ Custom voice cloning</li>
+            <li>✓ SLA &amp; uptime guarantees</li>
+            <li>✓ SSML &amp; streaming API</li>
+            <li>✓ Dedicated support</li>
+          </ul>
+          <a href="#" class="btn btn--outline btn--full">Contact Sales</a>
+        </div>
+      </div>
+      <p class="pricing__note">Challenge participants get <strong>500,000 free characters</strong> during the 30-day window. No credit card required.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--dark" id="faq">
+    <div class="container">
+      <div class="section__header">
+        <span class="section__tag">Help</span>
+        <h2 class="section__title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-item__q" onclick="toggleFaq(this)">
+            What is Murf Falcon?
+            <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <p>Murf Falcon is the fastest text-to-speech API available today. It delivers ultra-low-latency voice synthesis with production-grade quality, supporting 120+ voices across 20+ languages. It's built for developers who need TTS that can keep up with real-time applications.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" onclick="toggleFaq(this)">
+            Do I need to pay to enter?
+            <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <p>No — registration is completely free. All participants receive a generous allotment of Murf Falcon API credits to use during the 30-day challenge at no cost.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" onclick="toggleFaq(this)">
+            How exactly is the community score calculated?
+            <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <p>Reactions on your Discord submission post are tallied. We count unique users who reacted (not reaction count) to prevent gaming. That number is normalized against the highest-reacted submission in the pool to produce a 0–100 community score (C<sub>norm</sub>). Final score = (J × 0.6) + (C<sub>norm</sub> × 0.4 × 100).</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" onclick="toggleFaq(this)">
+            Can I build a team project?
+            <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <p>Yes! Teams of up to 3 are allowed. One team member submits and represents the team. If you win, the prize is shared across the team. All team members must be registered individually.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" onclick="toggleFaq(this)">
+            What kind of projects qualify?
+            <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <p>Any project that meaningfully integrates the Murf Falcon API. Web apps, mobile apps, CLI tools, browser extensions, games, bots, IoT — all are welcome. The only requirement is that Falcon's TTS is a core feature, not an afterthought.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q" onclick="toggleFaq(this)">
+            Where can I get support during the challenge?
+            <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="faq-item__a">
+            <p>Join the Discord server and head to #help-and-questions. The Murf team runs weekly office hours (Wednesdays, 5 PM UTC) during the challenge. You can also reach us at challenge@murf.ai.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER CTA -->
+  <section class="section register-cta" id="register">
+    <div class="container">
+      <div class="register-cta__inner">
+        <h2 class="register-cta__title">Ready to Build Something <span class="gradient-text">That Speaks?</span></h2>
+        <p class="register-cta__sub">30 days. 3 winners. One formula nobody has cracked yet. Start building today.</p>
+        <form class="register-form" id="registerForm" onsubmit="handleRegister(event)">
+          <input type="text" placeholder="Your full name" required class="form__input" />
+          <input type="email" placeholder="your@email.com" required class="form__input" />
+          <button type="submit" class="btn btn--primary btn--lg">
+            Claim Your Spot →
+          </button>
+        </form>
+        <p class="register-cta__note">No credit card. No commitment. Just code.</p>
+        <div class="register-cta__avatars">
+          <div class="avatar-stack">
+            <div class="avatar" style="background:#7C3AED">K</div>
+            <div class="avatar" style="background:#2563EB">R</div>
+            <div class="avatar" style="background:#059669">T</div>
+            <div class="avatar" style="background:#D97706">N</div>
+            <div class="avatar" style="background:#DC2626">P</div>
+          </div>
+          <span>Join 1,240+ developers already registered</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="nav__logo">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#7C3AED"/><path d="M7 14L12 9L17 14L22 9" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 19L12 14L17 19L22 14" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/></svg>
+          <span class="nav__brand">Murf <span class="nav__brand--accent">Falcon</span></span>
+        </a>
+        <p>The world's fastest text-to-speech API. Built for developers who move at the speed of ideas.</p>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <h4>Challenge</h4>
+          <a href="#discover">About</a>
+          <a href="#scoring">How to Win</a>
+          <a href="#prizes">Prizes</a>
+          <a href="#register">Register</a>
+        </div>
+        <div class="footer__col">
+          <h4>Product</h4>
+          <a href="#pricing">Pricing</a>
+          <a href="#">API Docs</a>
+          <a href="#">Changelog</a>
+          <a href="#">Status</a>
+        </div>
+        <div class="footer__col">
+          <h4>Community</h4>
+          <a href="#">Discord</a>
+          <a href="#">Twitter / X</a>
+          <a href="#">GitHub</a>
+          <a href="#">Newsletter</a>
+        </div>
+        <div class="footer__col">
+          <h4>Help</h4>
+          <a href="#faq">FAQ</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span>© 2025 Murf AI. All rights reserved.</span>
+        <span>Built with ❤️ for developers who want their apps to speak.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
